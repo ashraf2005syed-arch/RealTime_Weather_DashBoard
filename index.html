@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-Time Weather Dashboard with live global meteorological insights, dynamic weather particle effects, 24-hour hourly trend charts, and 5-day extended forecasts.">
+  <title>AtmosphereX &bull; Real-Time Weather Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Remix Icon CDN for crisp modern icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/weather-fx.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="weather-theme-clear-day" id="app-body">
+  <!-- Dynamic Atmospheric Canvas & Overlay -->
+  <canvas id="weather-canvas"></canvas>
+  <div class="sky-gradient-overlay" id="sky-overlay"></div>
+  <div class="ambient-glow" id="ambient-glow"></div>
+
+  <!-- Main Dashboard Container -->
+  <div class="app-wrapper">
+    <!-- Header Navigation & Controls -->
+    <header class="app-header glass-panel">
+      <div class="header-brand">
+        <div class="brand-logo">
+          <i class="ri-temp-hot-line"></i>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Atmosphere<span class="gradient-text">X</span></h1>
+          <span class="brand-subtitle">Live Meteorological Intelligence</span>
+        </div>
+      </div>
+
+      <!-- Search & Geolocation Bar -->
+      <div class="search-container">
+        <form class="search-form" id="search-form" autocomplete="off">
+          <div class="search-input-wrapper">
+            <i class="ri-search-2-line search-icon"></i>
+            <input 
+              type="text" 
+              id="search-input" 
+              class="search-input" 
+              placeholder="Search city, region, or coordinates... (Press '/' to focus)" 
+              aria-label="Search city or location"
+            />
+            <button type="button" id="clear-search-btn" class="clear-btn hidden" aria-label="Clear search">
+              <i class="ri-close-line"></i>
+            </button>
+          </div>
+          <button type="submit" class="search-submit-btn" id="search-btn" title="Search Location">
+            <span>Search</span>
+            <i class="ri-arrow-right-line"></i>
+          </button>
+        </form>
+
+        <!-- Location Autocomplete Dropdown -->
+        <div class="search-suggestions glass-panel hidden" id="search-suggestions"></div>
+      </div>
+
+      <!-- Quick Action Controls -->
+      <div class="header-actions">
+        <!-- Geolocation Button -->
+        <button class="action-btn glass-btn" id="geolocate-btn" title="Use Current GPS Location">
+          <i class="ri-crosshair-2-line"></i>
+          <span class="btn-label">My Location</span>
+        </button>
+
+        <!-- Unit Switcher -->
+        <div class="unit-toggle-group">
+          <button class="unit-btn active" id="unit-c-btn" data-unit="metric" title="Celsius (°C, m/s)">°C</button>
+          <button class="unit-btn" id="unit-f-btn" data-unit="imperial" title="Fahrenheit (°F, mph)">°F</button>
+        </div>
+
+        <!-- Favorites Toggle -->
+        <button class="action-btn glass-btn" id="favorites-menu-btn" title="Saved Favorite Cities">
+          <i class="ri-heart-3-line"></i>
+          <span class="badge" id="favorites-count">0</span>
+        </button>
+
+        <!-- API / Settings Modal Trigger -->
+        <button class="action-btn glass-btn" id="settings-btn" title="Data Source & API Settings">
+          <i class="ri-settings-4-line"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick History & Pinned Cities Bar -->
+    <div class="quick-bar-container">
+      <div class="quick-bar-scroll" id="recent-pills-container">
+        <!-- Dynamic chips injected here: Popular & Recent Cities -->
+      </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid" id="dashboard-content">
+      
+      <!-- Top Left: Hero Weather Card -->
+      <section class="glass-panel hero-weather-card" id="hero-card">
+        <div class="hero-top">
+          <div class="location-info">
+            <div class="location-badge">
+              <i class="ri-map-pin-2-fill location-pin"></i>
+              <h2 class="city-name" id="city-name">London</h2>
+              <span class="country-code" id="country-code">GB</span>
+              <button class="favorite-toggle-btn" id="toggle-favorite-btn" title="Save to favorites">
+                <i class="ri-heart-line" id="favorite-icon"></i>
+              </button>
+            </div>
+            <p class="date-time" id="local-time">Loading local time...</p>
+          </div>
+          <div class="data-source-pill" id="data-source-pill" title="Active Data Feed">
+            <span class="status-dot"></span>
+            <span id="source-name">Live API</span>
+          </div>
+        </div>
+
+        <div class="hero-main">
+          <div class="temp-display-group">
+            <div class="current-temp" id="current-temp">18°</div>
+            <div class="temp-meta">
+              <div class="condition-badge" id="condition-badge">
+                <span class="condition-text" id="weather-description">Partly Cloudy</span>
+              </div>
+              <div class="temp-high-low">
+                <span><i class="ri-arrow-up-line"></i> H: <strong id="temp-max">22°</strong></span>
+                <span><i class="ri-arrow-down-line"></i> L: <strong id="temp-min">14°</strong></span>
+                <span>&bull; Feels like <strong id="feels-like">17°</strong></span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="weather-visual-hero">
+            <div class="animated-weather-icon" id="hero-weather-icon">
+              <!-- Injected SVG or Dynamic Icon -->
+              <i class="ri-sun-cloudy-fill"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="weather-summary-bar">
+            <i class="ri-sparkling-fill summary-icon"></i>
+            <span id="weather-summary-text">Mild conditions with gentle breezes expected throughout the day.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top Right: 24-Hour Forecast Timeline & Trend Curve -->
+      <section class="glass-panel hourly-forecast-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <i class="ri-time-line panel-icon"></i>
+            <h3 class="panel-title">Hourly Outlook & Temperature Trend</h3>
+          </div>
+          <div class="forecast-legend">
+            <span class="legend-item"><span class="legend-dot temp-dot"></span> Temp</span>
+            <span class="legend-item"><span class="legend-dot rain-dot"></span> Rain %</span>
+          </div>
+        </div>
+
+        <!-- 24-Hour Trend Interactive Chart -->
+        <div class="hourly-chart-container" id="hourly-chart-container">
+          <svg id="hourly-chart-svg" class="hourly-chart-svg" preserveAspectRatio="none"></svg>
+        </div>
+
+        <!-- Horizontal Scrollable Hourly Cards -->
+        <div class="hourly-timeline" id="hourly-timeline">
+          <!-- Dynamic Hourly items injected here -->
+        </div>
+      </section>
+
+      <!-- Bottom Left: 5-Day Extended Forecast -->
+      <section class="glass-panel extended-forecast-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <i class="ri-calendar-todo-line panel-icon"></i>
+            <h3 class="panel-title">5-Day Extended Forecast</h3>
+          </div>
+          <span class="forecast-subtext">Day vs. Night Trend</span>
+        </div>
+
+        <div class="forecast-list" id="forecast-list">
+          <!-- Dynamic 5-day cards injected here -->
+        </div>
+      </section>
+
+      <!-- Bottom Right: Detailed Metrics Grid -->
+      <section class="metrics-grid">
+        
+        <!-- Metric 1: Wind Speed & Direction -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <span class="metric-title"><i class="ri-windy-line"></i> Wind & Gusts</span>
+            <span class="metric-badge" id="wind-level">Moderate</span>
+          </div>
+          <div class="metric-body wind-body">
+            <div class="metric-value-group">
+              <div class="metric-big-value" id="wind-speed">14</div>
+              <span class="metric-unit" id="wind-unit">km/h</span>
+            </div>
+            <div class="compass-widget">
+              <div class="compass-dial" id="compass-dial">
+                <span class="cardinal n">N</span>
+                <span class="cardinal e">E</span>
+                <span class="cardinal s">S</span>
+                <span class="cardinal w">W</span>
+                <div class="compass-arrow" id="compass-arrow">
+                  <div class="arrow-pointer"></div>
+                </div>
+              </div>
+              <div class="wind-direction-text" id="wind-direction-text">NW &bull; 315°</div>
+            </div>
+          </div>
+          <div class="metric-footer">
+            <span id="wind-gust">Gusts up to 22 km/h</span>
+          </div>
+        </div>
+
+        <!-- Metric 2: Sun Position & Solar Arc -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <span class="metric-title"><i class="ri-sun-line"></i> Sun Tracker</span>
+            <span class="metric-badge" id="daylight-duration">13h 42m Day</span>
+          </div>
+          <div class="metric-body sun-body">
+            <div class="sun-arc-container">
+              <svg class="sun-arc-svg" viewBox="0 0 200 100">
+                <path d="M 15 90 A 85 85 0 0 1 185 90" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3" stroke-dasharray="4 4" />
+                <path id="sun-arc-progress" d="M 15 90 A 85 85 0 0 1 185 90" fill="none" stroke="url(#sun-gradient)" stroke-width="4" stroke-dasharray="267" stroke-dashoffset="130" />
+                <line x1="0" y1="90" x2="200" y2="90" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                <defs>
+                  <linearGradient id="sun-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffb347" />
+                    <stop offset="100%" stop-color="#ffcc33" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="sun-marker" id="sun-marker">
+                <i class="ri-sun-fill"></i>
+              </div>
+            </div>
+            <div class="sun-times-row">
+              <div class="sun-time-item">
+                <i class="ri-sunrise-line"></i>
+                <div>
+                  <span class="sun-label">Sunrise</span>
+                  <span class="sun-val" id="sunrise-time">05:42 AM</span>
+                </div>
+              </div>
+              <div class="sun-time-item">
+                <i class="ri-sunset-line"></i>
+                <div>
+                  <span class="sun-label">Sunset</span>
+                  <span class="sun-val" id="sunset-time">07:58 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 3: UV Index -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <span class="metric-title"><i class="ri-contrast-drop-2-line"></i> UV Index</span>
+            <span class="metric-badge" id="uv-risk-badge">Moderate</span>
+          </div>
+          <div class="metric-body">
+            <div class="metric-value-group">
+              <div class="metric-big-value" id="uv-index">5.2</div>
+              <span class="metric-unit">/ 11+</span>
+            </div>
+            <div class="uv-bar-wrapper">
+              <div class="uv-progress-bar">
+                <div class="uv-fill" id="uv-fill" style="width: 48%;"></div>
+              </div>
+              <div class="uv-scale-labels">
+                <span>0 Low</span>
+                <span>6 High</span>
+                <span>11+ Ext</span>
+              </div>
+            </div>
+          </div>
+          <div class="metric-footer">
+            <span id="uv-advice">Sun protection recommended until 4 PM.</span>
+          </div>
+        </div>
+
+        <!-- Metric 4: Humidity & Dew Point -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <span class="metric-title"><i class="ri-drop-line"></i> Humidity</span>
+            <span class="metric-badge" id="humidity-badge">Comfortable</span>
+          </div>
+          <div class="metric-body">
+            <div class="metric-value-group">
+              <div class="metric-big-value" id="humidity-val">64</div>
+              <span class="metric-unit">%</span>
+            </div>
+            <div class="stat-progress-bar">
+              <div class="progress-fill humidity-fill" id="humidity-fill" style="width: 64%;"></div>
+            </div>
+          </div>
+          <div class="metric-footer">
+            <span>Dew point is <strong id="dew-point">11°C</strong></span>
+          </div>
+        </div>
+
+        <!-- Metric 5: Atmospheric Pressure -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <span class="metric-title"><i class="ri-dashboard-3-line"></i> Air Pressure</span>
+            <span class="metric-badge" id="pressure-badge">Normal</span>
+          </div>
+          <div class="metric-body">
+            <div class="metric-value-group">
+              <div class="metric-big-value" id="pressure-val">1013</div>
+              <span class="metric-unit">hPa</span>
+            </div>
+            <div class="pressure-trend" id="pressure-trend">
+              <i class="ri-arrow-right-up-line"></i>
+              <span>Steady barometric state</span>
+            </div>
+          </div>
+          <div class="metric-footer">
+            <span id="pressure-desc">Standard sea-level equilibrium</span>
+          </div>
+        </div>
+
+        <!-- Metric 6: Visibility & Air Quality -->
+        <div class="glass-panel metric-card">
+          <div class="metric-header">
+            <span class="metric-title"><i class="ri-eye-line"></i> Visibility</span>
+            <span class="metric-badge" id="visibility-badge">Clear</span>
+          </div>
+          <div class="metric-body">
+            <div class="metric-value-group">
+              <div class="metric-big-value" id="visibility-val">10</div>
+              <span class="metric-unit" id="visibility-unit">km</span>
+            </div>
+            <div class="aqi-inline-pill" id="aqi-pill">
+              <i class="ri-leaf-line"></i>
+              <span>AQI: <strong id="aqi-val">Good (28)</strong></span>
+            </div>
+          </div>
+          <div class="metric-footer">
+            <span id="visibility-desc">Perfect unobstructed visibility</span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p>Built with Vanilla JavaScript (ES6+), Modern CSS3 Glassmorphism & OpenWeatherMap API.</p>
+        <div class="footer-links">
+          <button class="footer-link-btn" id="footer-demo-weather-btn"><i class="ri-magic-line"></i> Test Weather FX</button>
+          <button class="footer-link-btn" id="footer-shortcuts-btn"><i class="ri-keyboard-line"></i> Keyboard Shortcuts</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Favorites Drawer Modal -->
+  <div class="modal-backdrop hidden" id="favorites-modal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="ri-heart-3-fill modal-icon heart-color"></i>
+          <h3>Saved Locations</h3>
+        </div>
+        <button class="modal-close-btn" id="close-favorites-btn"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="favorites-list" id="modal-favorites-list">
+        <!-- Injected saved locations -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & API Key Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="ri-settings-4-fill modal-icon"></i>
+          <h3>Data Provider Settings</h3>
+        </div>
+        <button class="modal-close-btn" id="close-settings-btn"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Configure your weather data source. The app seamlessly supports OpenWeatherMap API keys as well as instant live Open-Meteo & demo simulations.</p>
+        
+        <div class="form-group">
+          <label for="api-mode-select">Data Mode</label>
+          <select id="api-mode-select" class="custom-select">
+            <option value="auto">Smart Automatic (OpenWeatherMap + Live Free Fallback)</option>
+            <option value="openweathermap">OpenWeatherMap API (Custom Key)</option>
+            <option value="openmeteo">Open-Meteo Global Service (Free, No Key Required)</option>
+            <option value="demo">Interactive Simulation Mode (Offline Demos)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="api-key-group">
+          <label for="owm-api-key">OpenWeatherMap API Key</label>
+          <div class="input-with-action">
+            <input type="password" id="owm-api-key" placeholder="Enter your 32-character API key..." />
+            <button type="button" class="glass-btn small" id="toggle-key-visibility"><i class="ri-eye-line"></i></button>
+          </div>
+          <small class="form-hint">Your key is stored securely in your browser's <code>localStorage</code> and never sent to any third-party servers. <a href="https://openweathermap.org/api" target="_blank" rel="noopener">Get a free key here</a>.</small>
+        </div>
+
+        <div class="theme-picker-group">
+          <label>Atmosphere FX Simulation Preset</label>
+          <div class="preset-grid">
+            <button class="preset-btn" data-preset="clear-day"><i class="ri-sun-line"></i> Sunny Day</button>
+            <button class="preset-btn" data-preset="rain"><i class="ri-rainy-line"></i> Rain</button>
+            <button class="preset-btn" data-preset="thunderstorm"><i class="ri-thunderstorms-line"></i> Thunderstorm</button>
+            <button class="preset-btn" data-preset="snow"><i class="ri-snowy-line"></i> Snow</button>
+            <button class="preset-btn" data-preset="clouds"><i class="ri-cloudy-line"></i> Overcast</button>
+            <button class="preset-btn" data-preset="clear-night"><i class="ri-moon-clear-line"></i> Clear Night</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="glass-btn secondary" id="reset-settings-btn">Reset Defaults</button>
+        <button class="glass-btn primary" id="save-settings-btn">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="shortcuts-modal">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="ri-keyboard-fill modal-icon"></i>
+          <h3>Keyboard Shortcuts</h3>
+        </div>
+        <button class="modal-close-btn" id="close-shortcuts-btn"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="shortcuts-list">
+        <div class="shortcut-item">
+          <span>Focus Search Bar</span>
+          <kbd>/</kbd>
+        </div>
+        <div class="shortcut-item">
+          <span>Toggle Temperature Unit (°C / °F)</span>
+          <kbd>U</kbd>
+        </div>
+        <div class="shortcut-item">
+          <span>Use Current Location</span>
+          <kbd>L</kbd>
+        </div>
+        <div class="shortcut-item">
+          <span>Open Saved Favorites</span>
+          <kbd>F</kbd>
+        </div>
+        <div class="shortcut-item">
+          <span>Close any open modal</span>
+          <kbd>Esc</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/weather-fx.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
