@@ -53,16 +53,6 @@ weather-dashboard/
 
 ---
 
-## 📄 Resume Bullet Points (Copy & Paste Ready)
-
-Use these impactful bullet points on your resume and portfolio:
-
-> **Real-Time Weather Dashboard (AtmosphereX)** | *JavaScript (ES6+), HTML5 Canvas, CSS3 Glassmorphism, REST APIs*
-> - Engineered a real-time weather analytics dashboard fetching live global data across 200,000+ cities using asynchronous JavaScript (`fetch`, `async/await`, `Promise.all`).
-> - Implemented an atmospheric particle engine using the **HTML5 Canvas 2D API**, rendering dynamic condition-based simulations (rain, snow, lightning, solar glare) at 60 FPS.
-> - Built custom SVG bezier trend curves and interactive gauge components to visualize 24-hour temperature trajectories and solar arc trajectories.
-> - Designed a resilient data layer with **debounced search autocomplete**, `AbortController` request cancellation, and automated failover between multiple external REST endpoints (OpenWeatherMap & Open-Meteo).
-> - Created a glassmorphic design system using CSS Grid, Flexbox, and HSL color tokens, achieving full responsiveness across mobile, tablet, and widescreen displays.
 
 ---
 
