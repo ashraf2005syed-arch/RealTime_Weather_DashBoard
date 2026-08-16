@@ -4,7 +4,7 @@ An enterprise-grade, portfolio-ready Real-Time Weather Dashboard that delivers l
 
 ---
 
-Live Web Application :- {https://ashraf2005syed-arch.github.io/RealTime_Weather_DashBoard/}
+Live Web Application :- https://ashraf2005syed-arch.github.io/RealTime_Weather_DashBoard/
 
 ## ✨ Key Features
 
