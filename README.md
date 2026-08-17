@@ -1,95 +1,30 @@
-# AtmosphereX &bull; Real-Time Weather Dashboard
+<!-- ⚡ Asraf | Sleek Dark-Themed GitHub Profile README  -->  
 
-An enterprise-grade, portfolio-ready Real-Time Weather Dashboard that delivers live global meteorological insights through external REST APIs, dynamic HTML5 Canvas particle simulations, 24-hour hourly trend visualizations, and 5-day extended forecasts.
 
----
 
-Live Web Application :- https://ashraf2005syed-arch.github.io/RealTime_Weather_DashBoard/
+<h1 align="center">Hi 👋, I'm Asraf</h1
 
-## ✨ Key Features
 
-- 🔍 **Smart Location Search & Autocomplete**: Real-time city search with debounced geocoding and `AbortController` cancellation for responsive query handling.
-- 📍 **GPS Geolocation Integration**: Instant local weather detection using the browser's Geolocation API.
-- 🎨 **Dynamic Atmospheric Particle Engine**: Custom HTML5 Canvas simulation rendering realistic weather particles (rain streaks, snow flurries, cloud drifts, sunbeams, starry night skies, and lightning flashes) matched to live meteorological condition codes.
-- 📈 **Interactive 24-Hour Temperature Curve**: Custom SVG cubic bezier spline chart visualizing temperature progression and precipitation probability.
-- 📅 **5-Day Extended Forecast**: Daily outlook cards featuring high/low temperature distribution bars and condition summaries.
-- 🧭 **Rich Meteorological Metrics Grid**:
-  - **Wind & Gusts Tracker**: Dynamic cardinal compass dial with live degree rotation.
-  - **Solar Arc Tracker**: Real-time solar progression arc tracking current sun position between sunrise and sunset.
-  - **UV Index Gauge**: Safety level recommendations and progress meter.
-  - **Humidity & Dew Point**: Barometric and moisture equilibrium indicators.
-  - **Atmospheric Pressure & Air Quality Index (AQI)**.
-- 🔄 **Zero-Latency Unit Toggle**: Seamlessly switch between Metric (°C, km/h) and Imperial (°F, mph) across all cards, charts, and metrics without re-fetching from network.
-- 💾 **Persistent Favorites & Search History**: Saved pinned locations and recent queries stored in `localStorage`.
-- 🛡️ **Resilient API Architecture**: Dual-feed support for OpenWeatherMap and Open-Meteo APIs with automated failover and offline simulation mode.
-
----
-
-## 🛠️ Tech Stack & Engineering Architecture
-
-- **Core**: Vanilla JavaScript (ES6+), Semantic HTML5, CSS3.
-- **Visuals**: CSS Glassmorphism, CSS Custom Properties (Tokens), HTML5 Canvas 2D API, Scalable Vector Graphics (SVG).
-- **APIs**:
-  - OpenWeatherMap API (Current Weather, 5-Day Forecast, Geocoding)
-  - Open-Meteo API (Free Global High-Resolution Meteorological Feed)
-  - Browser Geolocation API
-- **Icons & Typography**: Remix Icons, Google Fonts (*Outfit* and *Inter*).
-
-```
-weather-dashboard/
-├── index.html              # Semantic HTML5 layout & modal templates
-├── css/
-│   ├── main.css            # Design tokens, CSS variables, typography & responsive grid
-│   ├── glassmorphism.css   # Translucent glass panels, glowing accents & buttons
-│   ├── weather-fx.css      # Condition themes, sky overlays & lightning animations
-│   └── components.css      # Search bar, metrics dials, sun arc & modals
-├── js/
-│   ├── api.js              # Fetch client, AbortController, schema normalization & failover
-│   ├── weather-fx.js       # Canvas particle engine (rain, snow, sun dust, stars)
-│   ├── chart.js            # SVG cubic bezier temperature curve generator
-│   ├── storage.js          # LocalStorage manager with defensive error handling
-│   ├── ui.js               # DOM controller, dynamic clock, and toast notifications
-│   └── app.js              # Application lifecycle orchestrator & event coordinator
-└── README.md
-```
-
----
 
 
 ---
 
-## 🚀 Getting Started & Running Locally
+### 💻 Tech Stack
 
-1. Clone or open the project folder in your terminal:
-   ```bash
-   cd weather-dashboard
-   ```
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=html,css,js,react,nextjs,nodejs,express,mongodb,python,django,cpp,c,git,github,vscode,postman" />
+</p>
 
-2. Start any local web server (or double-click `index.html` directly):
-   ```bash
-   # Using Python 3
-   python -m http.server 3000
-
-   # Or using Node.js npx
-   npx serve .
-   ```
-
-3. Open your browser and navigate to `http://localhost:3000`.
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+### 🎯 Goals
 
-| Key | Action |
-| --- | --- |
-| `/` | Focus search bar |
-| `U` | Toggle temperature unit (°C / °F) |
-| `L` | Detect location via GPS |
-| `F` | Open saved favorite locations |
-| `Esc` | Close open modals or clear search |
+- 🎓 Targeting **Guardian rank** on Leetcode
+- 🚀 Building tools with **Gemini/OpenAI APIs**  
+- 🌍 Contributing to **open-source**
 
----
 
-## 🔒 License
-
-MIT License &copy; 2026. Free for personal and commercial portfolio use.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=000000&center=true&width=435&lines=Thanks+for+visiting+my+profile!" alt="Typing SVG" />
+</p>
